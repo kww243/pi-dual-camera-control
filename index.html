@@ -316,8 +316,9 @@
       if (activeSession && !states.every(value => value.startsWith('DONE|')) && !states.every(value => value.startsWith('STOPPED'))) {
         const doneCount = states.filter(value => value.startsWith('DONE|')).length;
         if (doneCount === 1) updateTransfer('等待另一台 Pi 完成', '一台已完成分析，另一台仍在處理。完成後會自動讀取資料；請保持此頁開啟。', null, true);
-        else if (states.some(value => value.startsWith('RECORDING|'))) updateTransfer('兩台正在分析', '測試正在進行。結束後手機會自動讀取角度資料並繪圖，請保持此頁開啟。', null, true);
-        else updateTransfer('兩台正在準備測試', 'Pi 正在載入模型與相機。預約時間到後開始分析，請保持此頁開啟。', null, true);
+        else if (states.every(value => value.startsWith('RECORDING|'))) updateTransfer('開始動作', '兩台樹莓派已開始錄影，現在可以開始坐下與站起。請在測試結束前保持動作自然。', null, true);
+        else if (states.some(value => value.startsWith('RECORDING|'))) updateTransfer('等待另一台樹莓派', '其中一台已開始錄影，請稍候；看到「開始動作」後再開始坐下與站起。', null, true);
+        else updateTransfer('兩台正在準備測試', '兩台 Pi 正在載入模型與相機。看到「開始動作」後再開始坐下與站起。', null, true);
       }
     }
 
